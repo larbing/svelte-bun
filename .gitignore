@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.sb-build/
+.tmp/
+*.tsbuildinfo
+
+# compile 单文件产物只出现在示例应用的 bin/；框架根 bin/cli.ts 是源码，必须入库
+/examples/*/bin/

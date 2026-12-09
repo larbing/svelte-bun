@@ -1,0 +1,77 @@
+/* 官网全局主题：纯黑底 + 白字（nextjs.org 风格），中文字体入栈。
+   组件各自的 scoped 样式经 svelte-plugin 编译期聚合进 svelte.css；本文件只放全局变量与工具类。 */
+
+:root {
+  --max-wide: 72rem;
+  --max-narrow: 56rem;
+  --max-doc: 48rem;
+  --mono: ui-monospace, "SFMono-Regular", "Cascadia Mono", Consolas, "Liberation Mono", monospace;
+  --line: #27272a;
+  --line-soft: rgb(39 39 42 / 0.6);
+  --panel: #09090b;
+  --panel-soft: rgb(9 9 11 / 0.6);
+  --text-strong: #fff;
+  --text-soft: #d4d4d8;
+  --muted-strong: #a1a1aa;
+  --muted: #71717a;
+  --muted-dim: #52525b;
+  --hover-light: #d4d4d8;
+}
+
+html {
+  background: #000;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #000;
+  color: var(--text-soft);
+  -webkit-font-smoothing: antialiased;
+  font-family:
+    ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans",
+    "Helvetica Neue", Arial, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+}
+
+a {
+  color: inherit;
+}
+
+/* Hero 渐变标题：白 → 暗灰（bg-clip-text） */
+.text-hero-gradient {
+  background-image: linear-gradient(
+    to bottom,
+    #fff,
+    rgb(212 212 216 / 0.9) 45%,
+    rgb(113 113 122 / 0.75)
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* 网格背景（配合 .mask-fade 径向淡出） */
+.bg-grid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.045) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+.mask-fade {
+  mask-image: radial-gradient(ellipse 65% 60% at 50% 0%, black, transparent);
+  -webkit-mask-image: radial-gradient(ellipse 65% 60% at 50% 0%, black, transparent);
+}
+
+/* 顶部光晕 */
+.bg-glow {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: 288px;
+  pointer-events: none;
+  background: radial-gradient(ellipse 70% 60% at 50% -10%, rgb(255 255 255 / 0.09), transparent);
+}

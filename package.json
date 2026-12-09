@@ -1,0 +1,29 @@
+{
+  "name": "svelte-bun",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "纯 Bun + Svelte 5 + TS 手写的 SvelteKit 子集全栈框架：文件路由 / SSR+hydration / load / form actions / API routes",
+  "bin": {
+    "svelte-bun": "./bin/cli.ts"
+  },
+  "exports": {
+    "./scan": "./src/scan.ts",
+    "./types": "./src/types.ts",
+    "./runtime/*": "./src/runtime/*",
+    "./compiler/*": "./src/compiler/*"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "svelte": "^5"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "typescript": "^7"
+  },
+  "peerDependencies": {
+    "svelte": "^5"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "name": "svelte-bun-app",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "svelte-bun 框架的示例应用：文件路由 / SSR+hydration / server+universal load / form actions / API routes / 动态路由",
+  "scripts": {
+    "dev": "bun ../../bin/cli.ts dev",
+    "build": "bun ../../bin/cli.ts build",
+    "start": "NODE_ENV=production bun ../../bin/cli.ts serve",
+    "compile": "bun ../../bin/cli.ts compile",
+    "compile:linux": "bun ../../bin/cli.ts compile --target=linux",
+    "compile:windows": "bun ../../bin/cli.ts compile --target=windows",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "svelte": "^5"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "typescript": "^7"
+  }
+}

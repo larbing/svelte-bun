@@ -1,0 +1,5 @@
+node_modules/
+dist/
+.sb-build/
+bin/
+*.tsbuildinfo
