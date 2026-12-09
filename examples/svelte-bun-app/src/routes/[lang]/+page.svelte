@@ -11,6 +11,7 @@
   let { data }: PageProps = $props();
 
   const lang = $derived(data.lang as Lang);
+  const rel = $derived((data.rel as string) ?? "");
 
   const COMPARE_HEADING: Bi = {
     zh: "服务端与客户端，同一套约定",
@@ -89,7 +90,7 @@ let count = $state(data.initial ?? 0);
     <p>{t(lang, DEMO_SUB)}</p>
     <div class="demo-links">
       {#each DEMOS as demo}
-        <a href={`/${lang}/demos/${demo.name}`}>{t(lang, demo.title)}</a>
+        <a href={`${rel}${lang}/demos/${demo.name}`}>{t(lang, demo.title)}</a>
       {/each}
     </div>
   </div>
@@ -98,7 +99,7 @@ let count = $state(data.initial ?? 0);
 <section class="section-line">
   <div class="cta">
     <h2 class="text-hero-gradient">{t(lang, CTA_HEADING)}</h2>
-    <a class="cta-button" href={`/${lang}/docs`}>{t(lang, CTA_BUTTON)}</a>
+    <a class="cta-button" href={`${rel}${lang}/docs`}>{t(lang, CTA_BUTTON)}</a>
   </div>
 </section>
 

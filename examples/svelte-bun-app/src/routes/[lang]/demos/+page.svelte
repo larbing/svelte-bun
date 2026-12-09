@@ -8,6 +8,7 @@
   let { data }: PageProps = $props();
 
   const lang = $derived(data.lang as Lang);
+  const rel = $derived((data.rel as string) ?? "");
 
   const HEADING: Bi = { zh: "Live Demos", en: "Live Demos" };
   const INTRO: Bi = {
@@ -26,7 +27,7 @@
 
   <div class="cards">
     {#each DEMOS as demo}
-      <a class="demo-card" href={`/${lang}/demos/${demo.name}`}>
+      <a class="demo-card" href={`${rel}${lang}/demos/${demo.name}`}>
         <div class="demo-title">{t(lang, demo.title)}</div>
         <div class="demo-desc">{t(lang, demo.desc)}</div>
         <div class="demo-meta">/demos/{demo.name}</div>

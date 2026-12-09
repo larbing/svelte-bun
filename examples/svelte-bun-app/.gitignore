@@ -3,3 +3,4 @@ dist/
 .sb-build/
 bin/
 *.tsbuildinfo
+minipages.toml

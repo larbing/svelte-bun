@@ -3,7 +3,7 @@
   import CodeWindow from "./CodeWindow.svelte";
   import { langPath, t, type Lang } from "../i18n";
 
-  let { lang }: { lang: Lang } = $props();
+  let { lang, rel = "" }: { lang: Lang; rel?: string } = $props();
 
   const COPY = {
     pill: {
@@ -34,7 +34,7 @@ bun run dev`;
   <div class="bg-glow"></div>
 
   <div class="inner">
-    <a class="pill" href={langPath(lang, "/docs")}>
+    <a class="pill" href={langPath(lang, "/docs", rel)}>
       {t(lang, COPY.pill)}
       <span aria-hidden="true">→</span>
     </a>
@@ -44,8 +44,8 @@ bun run dev`;
     <p class="sub">{t(lang, COPY.sub)}</p>
 
     <div class="ctas">
-      <a class="cta-primary" href={langPath(lang, "/docs")}>{t(lang, COPY.primary)}</a>
-      <a class="cta-secondary" href={langPath(lang, "/demos")}>{t(lang, COPY.secondary)}</a>
+      <a class="cta-primary" href={langPath(lang, "/docs", rel)}>{t(lang, COPY.primary)}</a>
+      <a class="cta-secondary" href={langPath(lang, "/demos", rel)}>{t(lang, COPY.secondary)}</a>
     </div>
 
     <div class="install">

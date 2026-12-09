@@ -45,6 +45,12 @@ export function buildDocument(opts: BuildDocumentOptions): string {
   const devFlag = dev ? "<script>window.__SB_DEV__=true</script>" : "";
   const entry = `<script type="module" src="${base}/_sb/client/${manifest.entry}?v=${v}"></script>`;
 
+  // 站内绝对链接补 base：组件同构运行拿不到部署基路径（无 env），由文档组装层
+  // 统一为 href/src/action 前缀化；协议相对（//）与带 scheme 的外链不匹配，
+  // 相对 action（如 ?/sign）保持相对语义；资源链接已在上方拼过 base 不经过此处
+  const prefixLinks = (s: string) =>
+    base ? s.replace(/(href|src|action)="\/(?!\/)/g, `$1="${base}/`) : s;
+
   return [
     "<!doctype html>",
     '<html lang="zh-CN">',
@@ -54,13 +60,13 @@ export function buildDocument(opts: BuildDocumentOptions): string {
     favicon,
     title,
     links,
-    head,
+    prefixLinks(head),
     dataScript,
     devFlag,
     entry,
     "</head>",
     "<body>",
-    `<div id="app">${body}</div>`,
+    `<div id="app">${prefixLinks(body)}</div>`,
     "</body>",
     "</html>",
   ]

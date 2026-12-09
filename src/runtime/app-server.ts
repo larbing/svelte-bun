@@ -79,13 +79,17 @@ export const createServerCore: CreateServerCore = (env) => {
         return new Response(null, { status: 302, headers: { location: `${base}/` } });
       }
       if (pathname.startsWith(`${base}/`)) {
+        // 自托管/透传形态：请求带托管前缀，剥掉后按自身根路径路由
         pathname = pathname.slice(base.length) || "/";
-      } else {
-        return errorDocument(404, `Not Found（部署基路径为 ${base}，请经由该前缀访问）`);
       }
+      // else：mini-pages 反代默认剥离前缀转发（X-Forwarded-Prefix 形态），
+      // 应用收到的是自身根路径，直接进入路由匹配；未匹配由路由兜底 notFound
     }
     // 事件层 URL：展示剥离基路径后的路径（load/action 语义与裸跑一致）
     const evUrl = new URL(pathname + rawUrl.search + rawUrl.hash, rawUrl.origin);
+    // 站内链接相对前缀：从当前页面目录上跳（depth-1 级）回应用根（经 data.rel 流向组件，
+    // 输出相对 href，浏览器按完整部署 URL 解析——任意前缀/深度/客户端换树后均正确）
+    const rel = "../".repeat(Math.max(0, pathname.split("/").filter(Boolean).length - 1));
     const isNav = req.headers.has("x-sveltebun-nav");
 
     try {
@@ -138,8 +142,9 @@ export const createServerCore: CreateServerCore = (env) => {
       }
 
       // load 链：父→子逐层浅合并（universal load 仅在 SSR HTML 分支由服务端执行；
-      // 导航 JSON 分支跳过——浏览器侧会重新执行 +page.ts）
-      const data: Record<string, unknown> = {};
+      // 导航 JSON 分支跳过——浏览器侧会重新执行 +page.ts）。rel 预置在首，应用 load
+      // 不应返回同名键
+      const data: Record<string, unknown> = { rel };
       const runUniversal = !isNav;
       if (page.pageServer) {
         const load = registry[page.pageServer]?.load;

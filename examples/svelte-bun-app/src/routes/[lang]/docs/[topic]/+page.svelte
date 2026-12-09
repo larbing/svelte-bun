@@ -9,6 +9,7 @@
   let { data, params }: PageProps = $props();
 
   const lang = $derived(data.lang as Lang);
+  const rel = $derived((data.rel as string) ?? "");
   const doc = $derived(data.doc as DocTopic);
 
   const NEXT = $derived.by(() => {
@@ -25,7 +26,7 @@
 </svelte:head>
 
 <div class="doc">
-  <a class="back" href={`/${lang}/docs`}>{t(lang, BACK)}</a>
+  <a class="back" href={`${rel}${lang}/docs`}>{t(lang, BACK)}</a>
   <h1>{t(lang, doc.title)}</h1>
   <p class="intro">{t(lang, doc.description)}</p>
 
@@ -54,7 +55,7 @@
 
   <div class="next">
     {#if NEXT}
-      <a href={`/${lang}/docs/${NEXT.topic}`}>{t(lang, NEXT_LABEL)} → {t(lang, NEXT.title)}</a>
+      <a href={`${rel}${lang}/docs/${NEXT.topic}`}>{t(lang, NEXT_LABEL)} → {t(lang, NEXT.title)}</a>
     {/if}
   </div>
 </div>

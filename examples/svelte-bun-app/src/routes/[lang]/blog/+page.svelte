@@ -8,6 +8,7 @@
   let { data }: PageProps = $props();
 
   const lang = $derived(data.lang as Lang);
+  const rel = $derived((data.rel as string) ?? "");
   const posts = $derived(data.posts as Post[]);
 
   const HEADING: Bi = { zh: "博客", en: "Blog" };
@@ -28,7 +29,7 @@
   <ul>
     {#each posts as post}
       <li>
-        <a class="post-card" href={`/${lang}/blog/${post.slug}`}>
+        <a class="post-card" href={`${rel}${lang}/blog/${post.slug}`}>
           <div class="post-title">{t(lang, post.title)}</div>
           <div class="post-excerpt">{t(lang, post.excerpt)}</div>
           <div class="post-meta">/blog/{post.slug} · {post.date}</div>

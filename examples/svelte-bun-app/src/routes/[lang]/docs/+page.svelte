@@ -9,6 +9,7 @@
   let { data }: PageProps = $props();
 
   const lang = $derived(data.lang as Lang);
+  const rel = $derived((data.rel as string) ?? "");
 
   const HEADING: Bi = { zh: "文档", en: "Documentation" };
   const INTRO: Bi = {
@@ -38,7 +39,7 @@ bun run dev`;
 
   <div class="topics">
     {#each DOC_TOPICS as doc}
-      <a class="topic-card" href={`/${lang}/docs/${doc.topic}`}>
+      <a class="topic-card" href={`${rel}${lang}/docs/${doc.topic}`}>
         <div class="topic-title">{t(lang, doc.title)}</div>
         <div class="topic-desc">{t(lang, doc.description)}</div>
       </a>

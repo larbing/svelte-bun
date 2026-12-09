@@ -8,6 +8,7 @@
   let { data }: PageProps = $props();
 
   const lang = $derived(data.lang as Lang);
+  const rel = $derived((data.rel as string) ?? "");
   const post = $derived(data.post as Post);
 
   const BACK: Bi = { zh: "← 全部文章", en: "← All Posts" };
@@ -19,7 +20,7 @@
 </svelte:head>
 
 <article class="post">
-  <a class="back" href={`/${lang}/blog`}>{t(lang, BACK)}</a>
+  <a class="back" href={`${rel}${lang}/blog`}>{t(lang, BACK)}</a>
   <h1>{t(lang, post.title)}</h1>
   <p class="meta">/blog/{post.slug} · {post.date} · {t(lang, RENDER_NOTE)}</p>
 

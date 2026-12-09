@@ -7,6 +7,7 @@
   let { data }: PageProps = $props();
 
   const lang = $derived(data.lang as Lang);
+  const rel = $derived((data.rel as string) ?? "");
 
   const HEADING: Bi = { zh: "Universal Load", en: "Universal Load" };
   const NOTE: Bi = {
@@ -28,7 +29,7 @@
   <div class="stage">
     <div class="label">{t(lang, STAMP)}</div>
     <div class="stamp" data-testid="now">{data.now}</div>
-    <a class="hop" href={`/${lang}/demos/counter`}>{t(lang, COUNTER_LINK)} →</a>
+    <a class="hop" href={`${rel}${lang}/demos/counter`}>{t(lang, COUNTER_LINK)} →</a>
   </div>
 </div>
 

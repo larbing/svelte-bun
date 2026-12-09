@@ -14,14 +14,16 @@
   let { children, data }: { children?: Snippet } & PageProps = $props();
 
   const lang = $derived(data.lang as Lang);
+  // 到站点根的相对前缀（layout load 注入），向下传递给骨架组件
+  const rel = $derived((data.rel as string) ?? "");
 </script>
 
 <div class="site-shell">
-  <SiteHeader {lang} />
+  <SiteHeader {lang} {rel} />
   <main>
     {@render children?.()}
   </main>
-  <SiteFooter {lang} />
+  <SiteFooter {lang} {rel} />
 </div>
 
 <style>

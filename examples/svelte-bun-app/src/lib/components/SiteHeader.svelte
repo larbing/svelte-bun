@@ -6,19 +6,20 @@
   import { langPath, t, type Lang } from "../i18n";
   import { GITHUB_URL, NAV_ITEMS } from "../site-data";
 
-  let { lang }: { lang: Lang } = $props();
+  let { lang, rel = "" }: { lang: Lang; rel?: string } = $props();
 
   const other = lang === "zh" ? "en" : "zh";
 
   function switchLang() {
     const target = "/" + other;
-    location.assign(location.pathname.replace(/^\/(zh|en)/, target));
+    // 段匹配替换：兼容裸路径 /zh 与托管前缀 /apps/xxx/zh 两种形态
+    location.assign(location.pathname.replace(/\/(zh|en)(?=\/|$)/, target));
   }
 </script>
 
 <header>
   <div class="inner">
-    <a class="brand" href={langPath(lang, "/")}>
+    <a class="brand" href={langPath(lang, "/", rel)}>
       <svg viewBox="0 0 24 24" class="mark" aria-hidden="true">
         <circle cx="12" cy="12" r="9" fill="none" stroke="url(#sb-g)" stroke-width="3.4" />
         <defs>
@@ -32,7 +33,7 @@
     </a>
     <nav>
       {#each NAV_ITEMS as item}
-        <a href={langPath(lang, item.href)}>{t(lang, item.label)}</a>
+        <a href={langPath(lang, item.href, rel)}>{t(lang, item.label)}</a>
       {/each}
       <a href={GITHUB_URL} target="_blank" rel="noreferrer" aria-label="GitHub" class="gh">
         <svg viewBox="0 0 24 24" class="gh-icon" aria-hidden="true">

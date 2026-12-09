@@ -35,7 +35,11 @@ export function t(lang: Lang, bi: Bi): string {
   return bi[lang];
 }
 
-/** 站内路径加语言前缀：("/docs") → "/zh/docs" */
-export function langPath(lang: Lang, path: string): string {
-  return `/${lang}${path === "/" ? "" : path}`;
+/**
+ * 站内页面路径加语言段（相对形态）：langPath("zh", "/docs", "../../") → "../../zh/docs"。
+ * rel 为「当前页面到站点根」的相对前缀（框架注入 data.rel，尾带斜杠；根路径为 ""），
+ * 浏览器按当前文档 URL 解析，任意部署前缀/页面深度/客户端换树后均天然正确。
+ */
+export function langPath(lang: Lang, path: string, rel = ""): string {
+  return `${rel}${lang}${path === "/" ? "" : path}`;
 }

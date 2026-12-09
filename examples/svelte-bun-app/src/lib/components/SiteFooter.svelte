@@ -3,7 +3,7 @@
   import { langPath, t, type Lang } from "../i18n";
   import { FOOTER_COLUMNS, GITHUB_URL } from "../site-data";
 
-  let { lang }: { lang: Lang } = $props();
+  let { lang, rel = "" }: { lang: Lang; rel?: string } = $props();
 </script>
 
 <footer>
@@ -16,8 +16,11 @@
             <li>
               {#if link.href.startsWith("http")}
                 <a href={link.href} target="_blank" rel="noreferrer">{t(lang, link.label)}</a>
+              {:else if link.href.startsWith("/api")}
+                <!-- API 路由不在 [lang] 段下：仅相对回根，不加语言段 -->
+                <a href={`${rel}${link.href.slice(1)}`}>{t(lang, link.label)}</a>
               {:else}
-                <a href={langPath(lang, link.href)}>{t(lang, link.label)}</a>
+                <a href={langPath(lang, link.href, rel)}>{t(lang, link.label)}</a>
               {/if}
             </li>
           {/each}
